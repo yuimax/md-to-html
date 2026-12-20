@@ -1,6 +1,6 @@
-# 00template
+# md-to-html
 
-* テンプレート
+* MarkdownファイルからHTMLファイルを作るCLIプログラム
 * Go言語製
 
 ## 開発環境・ツール
