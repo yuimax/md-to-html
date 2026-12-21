@@ -7,10 +7,20 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"regexp"
 )
 
 //go:embed template.html
 var htmlTemplate string
+
+var scriptClosingRe = regexp.MustCompile(`(?i)</script(?:[\s/>]|$)`)
+
+func escapeScriptClosing(s string) string {
+	return scriptClosingRe.ReplaceAllStringFunc(s, func(match string) string {
+		// 先頭の "</" を "<\\/" に置換し、後続の "script" と境界文字はそのまま残す
+		return `<\/` + match[2:]
+	})
+}
 
 func main() {
 	if len(os.Args) < 2 {
@@ -34,8 +44,7 @@ func main() {
 	}
 
 	// HTMLの </script> タグがMarkdown内に含まれていても壊れないようにエスケープ
-	safeMarkdown := strings.ReplaceAll(string(mdBytes), "</script", "<\\/script")
-	safeMarkdown = strings.ReplaceAll(safeMarkdown, "</SCRIPT", "<\\/SCRIPT")
+	safeMarkdown := escapeScriptClosing(string(mdBytes))
 
 	title := html.EscapeString(strings.TrimSuffix(filepath.Base(inputPath), filepath.Ext(inputPath)))
 

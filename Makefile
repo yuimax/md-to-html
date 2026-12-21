@@ -20,4 +20,4 @@ $(BIN)\$(APP).exe: $(APP).exe
 	cp $(APP).exe $(BIN)\$(APP).exe
 
 clean:
-	rm -f $(APP).exe go.mod go.sum
+	rm -f $(APP).exe go.mod go.sum README.html
